@@ -23,7 +23,7 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-    - name: Instalar dependencias
+      - name: Instalar dependencias
         run: npm install
 
       - name: Verificar tipos y compilar aplicacion web
