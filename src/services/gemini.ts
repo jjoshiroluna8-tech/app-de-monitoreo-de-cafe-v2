@@ -15,11 +15,11 @@ export async function askGeminiEngineer(params: GeminiRequestParams): Promise<st
     throw new Error(
       'Falta tu API Key de Google AI Studio. Ve a Ajustes y pega una clave valida que empiece con AIzaSy.'
     );
-  }
   if (!cleanKey.startsWith('AIza')) {
     throw new Error(
       'La clave ingresada no tiene formato valido de Google AI Studio (debe iniciar con AIzaSy...). Revisa Ajustes.'
     );
+  }
   }
 
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${params.model}:generateContent?key=${encodeURIComponent(cleanKey)}`;
