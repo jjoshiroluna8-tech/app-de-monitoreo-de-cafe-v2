@@ -3,8 +3,8 @@ export type TrafficStatus = 'green' | 'yellow' | 'red';
 export type ViewMode = 'campo' | 'tecnico' | 'chat' | 'historial' | 'ajustes';
 
 export type GeminiModelId =
-  | 'gemini-2.5-flash'
-  | 'gemini-2.0-flash'
+  | 'gemini-3.5-flash-lite'
+  | 'gemini-3.5-flash';
   | 'gemini-1.5-flash';
 
 export interface TelemetryReading {
