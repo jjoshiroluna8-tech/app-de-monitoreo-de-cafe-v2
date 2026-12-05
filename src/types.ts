@@ -5,7 +5,6 @@ export type ViewMode = 'campo' | 'tecnico' | 'chat' | 'historial' | 'ajustes';
 export type GeminiModelId =
   | 'gemini-3.5-flash-lite'
   | 'gemini-3.5-flash';
-  | 'gemini-1.5-flash';
 
 export interface TelemetryReading {
   timestamp: number;
