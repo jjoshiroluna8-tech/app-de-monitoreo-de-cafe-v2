@@ -12,7 +12,7 @@ export const DEFAULT_CONFIG: AppConfig = {
   isSimulationMode: true,
   pollIntervalSec: 10,
   geminiApiKey: (import.meta.env.VITE_GEMINI_API_KEY as string) || '',
-  geminiModel: 'gemini-2.5-flash',
+  geminiModel: 'gemini-3.5-flash-lite',
   autoSpeak: false,
   darkMode: false,
 };
@@ -42,17 +42,21 @@ function openDB(): Promise<IDBDatabase> {
 
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
-  });
-}
-
-export async function loadConfig(): Promise<AppConfig> {
-  try {
-    const db = await openDB();
-    return await new Promise((resolve) => {
-      const tx = db.transaction(STORE_CONFIG, 'readonly');
-      const req = tx.objectStore(STORE_CONFIG).get('main');
-      req.onsuccess = () => {
-        if (req.result?.value) {
+  req.onsuccess = () => {
+    if (req.result?.value) {
+      const loaded = { ...DEFAULT_CONFIG, ...req.result.value };
+      if (
+        loaded.geminiModel === 'gemini-2.5-flash' ||
+        loaded.geminiModel === 'gemini-2.0-flash' ||
+        loaded.geminiModel === 'gemini-1.5-flash'
+      ) {
+        loaded.geminiModel = 'gemini-3.5-flash-lite';
+      }
+      resolve(loaded);
+    } else {
+      resolve(DEFAULT_CONFIG);
+    }
+  };
           resolve({ ...DEFAULT_CONFIG, ...req.result.value });
         } else {
           resolve(DEFAULT_CONFIG);
