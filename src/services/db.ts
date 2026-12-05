@@ -42,22 +42,25 @@ function openDB(): Promise<IDBDatabase> {
 
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
-  req.onsuccess = () => {
-    if (req.result?.value) {
-      const loaded = { ...DEFAULT_CONFIG, ...req.result.value };
-      if (
-        loaded.geminiModel === 'gemini-2.5-flash' ||
-        loaded.geminiModel === 'gemini-2.0-flash' ||
-        loaded.geminiModel === 'gemini-1.5-flash'
-      ) {
-        loaded.geminiModel = 'gemini-3.5-flash-lite';
-      }
-      resolve(loaded);
-    } else {
-      resolve(DEFAULT_CONFIG);
-    }
-  };
-          resolve({ ...DEFAULT_CONFIG, ...req.result.value });
+  });
+}
+
+export async function loadConfig(): Promise<AppConfig> {
+  try {
+    const db = await openDB();
+    return await new Promise((resolve) => {
+      const tx = db.transaction(STORE_CONFIG, 'readonly');
+      const req = tx.objectStore(STORE_CONFIG).get('main');
+      req.onsuccess = () => {
+        if (req.result?.value) {
+          const loaded = { ...DEFAULT_CONFIG, ...req.result.value };
+          if (
+            loaded.geminiModel !== 'gemini-3.5-flash-lite' &&
+            loaded.geminiModel !== 'gemini-3.5-flash'
+          ) {
+            loaded.geminiModel = 'gemini-3.5-flash-lite';
+          }
+          resolve(loaded);
         } else {
           resolve(DEFAULT_CONFIG);
         }
