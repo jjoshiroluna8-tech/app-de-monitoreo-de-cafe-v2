@@ -1,0 +1,14 @@
+{
+  "appId": "com.helyosinth.monitoreo",
+  "appName": "Helyosinth",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  },
+  "plugins": {
+    "Camera": {
+      "presentationStyle": "fullscreen"
+    }
+  }
+}
