@@ -23,10 +23,12 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Instalar dependencias
+    - name: Instalar dependencias
         run: npm install
 
       - name: Verificar tipos y compilar aplicacion web
+        env:
+          VITE_GEMINI_API_KEY: ${{ secrets.VITE_GEMINI_API_KEY }}
         run: npm run build
 
       - name: Inicializar proyecto Android con Capacitor 6
